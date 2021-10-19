@@ -27,9 +27,9 @@ By the time you’re through, you’ll know what production-grade Go code should
 - Must-have foundational knowledge of how HTTP works in the Go standard library
 - How to build resilient servers that can withstand flaky clients
 - How to write robust clients that can handle throttling and backoff
-- Dependency management with Go modules
 - Write robust clients that can handle throttling, make use of context propagation, and more
 - Write robust servers that can handle intermittent disconnects and long requests effectively
+- Dependency management with Go modules
 - Create a module and use it in your code
 - Upgrade and release your module updates without breaking code that relies on it
 

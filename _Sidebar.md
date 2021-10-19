@@ -4,7 +4,7 @@
 * [Command Line Tools][cli]
 * [Testing][testing]
 * [Interfaces][interfaces]
-<!-- * [HTTP Servers & Clients][http] -->
+* [HTTP Servers & Clients][http]
 <!-- * [Dependencies][dependencies] -->
 <!-- * [Concurrency][concurrency] -->
 <!-- * [Wrap-Up][wrap-up] -->
@@ -15,7 +15,7 @@
 [cli]:https://github.com/jboursiquot/go-in-3-weeks/wiki/Command-Line-Tools
 [testing]:https://github.com/jboursiquot/go-in-3-weeks/wiki/Testing
 [interfaces]:https://github.com/jboursiquot/go-in-3-weeks/wiki/Interfaces
-<!-- [http]:https://github.com/jboursiquot/go-in-3-weeks/wiki/HTTP -->
+[http]:https://github.com/jboursiquot/go-in-3-weeks/wiki/HTTP
 <!-- [dependencies]:https://github.com/jboursiquot/go-in-3-weeks/wiki/Dependencies -->
 <!-- [concurrency]:https://github.com/jboursiquot/go-in-3-weeks/wiki/Concurrency -->
 <!-- [wrap-up]:https://github.com/jboursiquot/go-in-3-weeks/wiki/Wrap-Up -->
