@@ -51,6 +51,15 @@ Jane | 234 Fleet St, Columbia, MD 21150
 Terry | 345 Charles Ave, Gergetown, DC 20007
 ```
 
+### Objectives
+
+- Learn to make use of existing interfaces defined within the standard library. 
+
+### What you need to know
+
+- Read about [Stringers](https://tour.golang.org/methods/17) in the Go Tour
+- Learn more about the [Stringer interface](https://golang.org/pkg/fmt/#Stringer)
+
 ## Exercise 2
 
 Examine and start with the following code:
