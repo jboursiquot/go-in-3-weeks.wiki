@@ -284,4 +284,4 @@ There are several ways to manage client timeouts in Go. Let's walk through a few
 
 ## Summary
 
-This section packed a lot of information on how to build resilient HTTRP servers and clients, including leveraging context cancellation, client timeouts, and rate limiting. This gives tou a solid foundation to build on.
+This section packed a lot of information on how to build resilient HTTP servers and clients, including leveraging the context package, timeouts, and rate limiting.
