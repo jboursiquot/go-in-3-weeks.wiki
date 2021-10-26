@@ -5,10 +5,10 @@
 * [Testing][testing]
 * [Interfaces][interfaces]
 * [HTTP Servers & Clients][http]
-<!-- * [HTTP Resiliency][http-resiliency] -->
-<!-- * [Dependencies][dependencies] -->
-<!-- * [Concurrency][concurrency] -->
-<!-- * [Wrap-Up][wrap-up] -->
+* [HTTP Resiliency][http-resiliency]
+* [Dependencies][dependencies]
+* [Concurrency][concurrency]
+* [Wrap-Up][wrap-up]
 
 [home]:https://github.com/jboursiquot/go-in-3-weeks/wiki/Home
 [getting-started]:https://github.com/jboursiquot/go-in-3-weeks/wiki/Getting-Started
@@ -17,7 +17,7 @@
 [testing]:https://github.com/jboursiquot/go-in-3-weeks/wiki/Testing
 [interfaces]:https://github.com/jboursiquot/go-in-3-weeks/wiki/Interfaces
 [http]:https://github.com/jboursiquot/go-in-3-weeks/wiki/HTTP
-<!-- [http-resiliency]:https://github.com/jboursiquot/go-in-3-weeks/wiki/HTTP-Resiliency -->
-<!-- [dependencies]:https://github.com/jboursiquot/go-in-3-weeks/wiki/Dependencies -->
-<!-- [concurrency]:https://github.com/jboursiquot/go-in-3-weeks/wiki/Concurrency -->
-<!-- [wrap-up]:https://github.com/jboursiquot/go-in-3-weeks/wiki/Wrap-Up -->
+[http-resiliency]:https://github.com/jboursiquot/go-in-3-weeks/wiki/HTTP-Resiliency
+[dependencies]:https://github.com/jboursiquot/go-in-3-weeks/wiki/Dependencies
+[concurrency]:https://github.com/jboursiquot/go-in-3-weeks/wiki/Concurrency
+[wrap-up]:https://github.com/jboursiquot/go-in-3-weeks/wiki/Wrap-Up
