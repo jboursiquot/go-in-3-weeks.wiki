@@ -37,6 +37,11 @@ Enhance your program so that it is able to work with either a command line flag 
 
 In this exercise, we'll make use of structs and methods on our structs to track each proverb and its character counts.
 
+### What you need to know
+
+* [Structs](https://gobyexample.com/structs)
+* [Methods](https://gobyexample.com/methods)
+
 ### Objectives
 
 1. Create a `proverb` struct type that has a `line` attribute (of type string) and a `chars` attribute (of type `map[rune]int`).
