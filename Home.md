@@ -1,6 +1,6 @@
-:information_source: **Go in 3 Weeks: Writing idiomatic and production-grade Go.** is a [live online training](https://www.oreilly.com/live-events/go-in-3-weeks/0636920060986/0636920060985/) offered through O'Reilly Learning.
+:information_source: **Go in 3 Weeks: Writing idiomatic and production-grade Go.** is a [live online training](https://www.oreilly.com/live-events/go-in-3-weeks/0636920060986/0636920062624/) offered through O'Reilly Learning.
 
-:exclamation: This training material was designed for a guided walkthough by the instructor and is best consumed along with the video recording of the training.
+:exclamation: This training material was designed for a guided walkthrough by the instructor and is best consumed along with the video recording of the training.
 
 ## About this training
 
