@@ -13,13 +13,29 @@ We'll use the following exercise as a warm-up and to ensure our local developmen
 
 This _should_ feel like a review of some basics. If you're struggling here, let the instructor know so that he can spend a little more time on topics that feel a little unclear to you.
 
+### Workspace Setup
+
+Before jumping into the exercises, follow the following steps to ensure your Go workspace is setup in a way that makes it easy to manage your projects and libraries.
+
+1️⃣ Open a terminal and navigate to your default Go workspace: `$HOME/<your-username>/go`.
+
+2️⃣ Create the following directory structure under `$HOME/<your-username/go`:
+
+```
+src
+├──github.com
+└────<your-username>
+```
+
+> Note that a GitHub account is not required for this setup.
+
+Moving forward, all of our projects and libraries will have their own directories under `$HOME/go/src/github.com/<your-username>`.
+
 ### Exercise 1: Hello Gopher
 
 #### Action Steps
 
-:one: In your terminal, create a new project folder where your Go code will live (e.g. `hellogopher`).
-
-> We will typically store our projects in a folder structure like $HOME/go/github.com/username/project throughout this training.
+:one: In your terminal, create a new project folder (in your workspace as set up above) where your Go code will live (e.g. `hellogopher`).
 
 :two: Add a `main.go` file to your project and type the following code listing into it.
 
