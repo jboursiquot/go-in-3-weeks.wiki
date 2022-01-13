@@ -73,10 +73,11 @@ func main() {
 
 ```
 
-:three: Build and/or run the program.
+:three: Try to run the program.
 
 ```
-$ go build && ./hellogopher
+$ go run main.go
+
 ```
 
 > `go build` produces an executable that you can run locally. Want to learn about cross-platform builds? Go [here](https://github.com/golang/go/wiki/WindowsCrossCompiling).
@@ -87,9 +88,23 @@ Or
 $ go run main.go
 ```
 
+Observe the error returned:
+
+```
+main.go:6:2: no required module provides package github.com/jboursiquot/go-proverbs: go.mod file not found in current directory or any parent directory; see 'go help modules'
+```
+
+This tells us we do not have the imported `go-proverbs` project available locally. To retrieve it, we must first make our project module-aware. We'll have a whole section on Modules later on but for now, follow the following steps:
+
+3️⃣ In your project's folder, issue the following command: `go mod init`. This creates a `go.mod` file that will now track your project's third-party dependencies.
+
+4️⃣ Before we can run our project, we must retrieve its dependencies. Issue the following command: `go mod tidy`.
+
+5️⃣ You are now ready to run your project: `go run main.go`
+
 > `go run` builds, executes, then discards of the build artifact after execution.
 
-:four: After typing in this code and running it as is, take the following steps:
+6️⃣ After typing in this code and running it as is, take the following steps:
 
 1. Set <your name> to your name.
 2. Set <where you're from> to some city/state.
