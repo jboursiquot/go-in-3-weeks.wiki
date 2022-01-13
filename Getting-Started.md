@@ -23,8 +23,8 @@ Before jumping into the exercises, follow the following steps to ensure your Go 
 
 ```
 src
-├──github.com
-└────<your-username>
+└──github.com
+   └──<your-username>
 ```
 
 > Note that a GitHub account is not required for this setup.
