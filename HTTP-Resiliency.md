@@ -115,7 +115,7 @@ Imagine your client makes a request to a third-party API that's having issues in
 #### Objectives
 
 1. Use the context package with a timeout setting to ensure your requests to the server take no more than 2 or so seconds.
-2. Create a fake server using the net/http/httptest package or simply repurpose an example from above (#5 works just fine for this).
+2. Create a fake server using the net/http/httptest package or simply repurpose an example from above.
 
 > You may find a solution to Exercise 1 [here](https://gist.github.com/jboursiquot/fb7f92b86dea8abb2efb79939885c0ff) BUT only after you've given it your best shot at solving it.
 
