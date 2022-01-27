@@ -177,7 +177,7 @@ func main() {
 
 ```
 
-In the code above, we make use of the `golang.org/x/time/rate` package to initialize a Limiter that allows for a maximum of 1 request per second and a burst of 3 requests. These values can be changed by passing in different values to the `-rate` and `-burst` flags. Leveraging the limiter is not through a middleware, a common pattern in HTTP servers.
+In the code above, we make use of the `golang.org/x/time/rate` package to initialize a Limiter that allows for a maximum of 1 request per second and a burst of 3 requests. These values can be changed by passing in different values to the `-rate` and `-burst` flags. Leveraging limiters through middleware is a simple and common pattern in HTTP servers.
 
 To see the rate limiting in action, run the following command from within the folder containing this example code (`06-http-resiliency/server/backoff-example`):
 
