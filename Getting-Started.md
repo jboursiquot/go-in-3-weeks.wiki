@@ -13,9 +13,9 @@ We'll use the following exercise as a warm-up and to ensure our local developmen
 
 This _should_ feel like a review of some basics. If you're struggling here, let the instructor know so that he can spend a little more time on topics that feel a little unclear to you.
 
-### Workspace Setup
+### Development Environment Setup
 
-Before jumping into the exercises, follow the following steps to ensure your Go workspace is setup in a way that makes it easy to manage your projects and libraries.
+Before jumping into the exercises, follow the following steps to ensure your Go development environment is setup in a way that makes it easy to manage your projects and libraries.
 
 1️⃣ Open a terminal and navigate to your default Go workspace: `$HOME/<your-username>/go`.
 
