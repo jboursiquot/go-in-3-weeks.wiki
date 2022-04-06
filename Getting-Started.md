@@ -141,7 +141,7 @@ main.go:6:2: no required module provides package github.com/jboursiquot/go-prove
 
 This tells us we do not have the imported `go-proverbs` project available locally. To retrieve it, we must first make our project module-aware. We'll have a whole section on Modules later on but for now, follow the following steps:
 
-3️⃣ In your project's folder, issue the following command: `go mod init`. This creates a `go.mod` file that will now track your project's third-party dependencies.
+3️⃣ In your project's folder, issue the following command: `go mod init`. This creates a `go.mod` file that will now track your project's third-party dependencies. If you run into a "cannot determine module path for source directory..." error, use `go mod init hellogopher` where the `hellogopher` represents your project's module name.
 
 4️⃣ Before we can run our project, we must retrieve its dependencies. Issue the following command: `go mod tidy`.
 
