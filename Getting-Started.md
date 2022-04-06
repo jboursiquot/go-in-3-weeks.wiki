@@ -3,7 +3,7 @@ Our journey begins with setting up a project that we can use to review some basi
 On this page:
 
 * [Dive In!](#dive-in)
-* [Getting Started](#getting-started)
+* [Development Environment Setup](#getting-started)
 * [Looking Up Documentation](#looking-up-documentation)
 * [Libraries vs Executables](#libraries-vs-executables)
 * [Language Basics](#language-basics)
