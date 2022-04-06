@@ -56,15 +56,11 @@ func main() {
 - Using imports (e.g. `fmt`)
 - Standard library vs external dependencies
 
-## Getting Started
+## Development Environment Setup
 
-We'll use the following exercise as a warm-up and to ensure our local development environment is good to go.
+We'll use the same exercise above as a way to test that our local development environment is good to go.
 
-This _should_ feel like a review of some basics. If you're struggling here, let the instructor know so that he can spend a little more time on topics that feel a little unclear to you.
-
-### Development Environment Setup
-
-Before jumping into the exercises, follow the following steps to ensure your Go development environment is setup in a way that makes it easy to manage your projects and libraries.
+Follow the instructor's recommended steps below to get your Go development environment setup in a way that makes it easy to manage your projects and libraries now and in the future.
 
 1️⃣ Open a terminal and navigate to your default Go workspace: `$HOME/<your-username>/go`.
 
