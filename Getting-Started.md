@@ -2,10 +2,59 @@ Our journey begins with setting up a project that we can use to review some basi
 
 On this page:
 
+* [Dive In!](#dive-in)
 * [Getting Started](#getting-started)
 * [Looking Up Documentation](#looking-up-documentation)
 * [Libraries vs Executables](#libraries-vs-executables)
 * [Language Basics](#language-basics)
+
+## Dive In!
+
+We'll dive right in to experience working with Go through a simple program. We'll use the [Go Playground](https://play.golang.org) for this exercise to avoid getting bogged down by any local development setup issues (which we'll tackle next).
+
+Copy the following code and paste it in a brand new Go Playground session (overwrite/clear out the default program):
+
+```go
+package main
+
+import (
+	"fmt"
+	"github.com/jboursiquot/go-proverbs"
+)
+
+const location = "Remote"
+
+var name string
+
+func main() {
+
+	name = "<your name>"
+	from := `<where you're from>`
+	var n int
+
+	var proverb = "Undefined"
+	if p, err := proverbs.Nth(4); err == nil {
+		proverb = p.Saying
+	}
+	
+	fmt.Printf("Hello, fellow %s Gophers!\n", location)
+	fmt.Printf("My name is %s and I'm from %s.\n", name, from)
+	fmt.Printf("By the time %d o'clock EST comes around, we'll know how to code in Go!\\n", n)
+	fmt.Printf("Here's a Go proverb: %s\n", proverb)
+	fmt.Println("Let's get started!")
+}
+```
+
+### Instructor-led discussions:
+
+- Constants vs variables
+- Executable entry point (i.e. func main())
+- Declarations and assignments
+- Scope
+- Packages (library vs executable)
+- Imports (dependencies; how the playground treats dependencies)
+- Using imports (e.g. `fmt`)
+- Standard library vs external dependencies
 
 ## Getting Started
 
@@ -115,14 +164,10 @@ This tells us we do not have the imported `go-proverbs` project available locall
 
 ### Instructor-led discussions:
 
-- Constants vs variables
-- Executable entry point (i.e. func main())
-- Declarations and assignments
-- Scope
 - Packages (library vs executable)
-- Imports (dependencies)
+- Imports (dependencies and your local dev environment)
 - Using imports (e.g. fmt)
-- Standard library vs external dependencies
+- Standard library vs external dependencies in your local dev environment
 
 ## Looking up documentation
 
