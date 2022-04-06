@@ -133,8 +133,6 @@ Other documentation sites you may come across:
 - [golang.org/doc](https://golang.org/doc/) (Good general starting point)
 - [golang.org/pkg](https://golang.org/pkg/) (Standard Library)
 
-> You may see the instructor pull up documentation using a tool called [Dash](https://kapeli.com/dash) and that's a handy way to have documentation at the ready.
-
 ## Libraries vs Executables
 
 There are two kinds of Go projects you create:
