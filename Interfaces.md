@@ -116,7 +116,7 @@ func (s *DynamoDBSaver) Save(ctx context.Context, p *Person) error {
 
 :two: Write a test that uses a mock DynamoDB client based on the `ddbClient` interface.
 
-> At not point will your code interact directly with DynamoDB.
+> At no point will your code interact directly with DynamoDB.
 
 ### Objectives
 
