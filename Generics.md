@@ -63,15 +63,17 @@ func sum[T int | float32](numbers []T) T {
 The list of types specified in the square brakets following the function identifier are the type parameters that the function supports, mainly `int` and `float32`. `T` is the conventional name used to indicate the type that the compiler will ultimately be checking when you invoke the function. `T` is used as part of the function's signature, mainly to indicate that we'll pass in a list of numbers of type `T`.
 
 ```go
-	result := sum[int]([]int{1, 2, 3})
-	fmt.Printf("sum(%v) = %v\n", ints, sumg) //sum([1 2 3]) = 6
+ints := []int{1, 2, 3}
+result := sum[int](ints)
+fmt.Printf("sum(%v) = %v\n", ints, result) //sum([1 2 3]) = 6
 ```
 
 Since Go can infer the type you are invoking the function with, you can omit the type list when calling the function.
 
 ```go
-	result := sum([]int{1, 2, 3})
-	fmt.Printf("sum(%v) = %v\n", ints, sumg) //sum([1 2 3]) = 6
+ints := []int{1, 2, 3}
+result := sum(ints)
+fmt.Printf("sum(%v) = %v\n", ints, result) //sum([1 2 3]) = 6
 ```
 
 ## Type Constraints
@@ -111,14 +113,114 @@ type numeric interface{
 }
 ```
 
-## Using Predeclared Identifiers
-
-As the use of generics starts to spread, best practices and patterns will also emerge. There are common sets of interfaces that the Go standard library makes available today for use, including the predeclared `comparable` constraint.
 
 ```go
-TODO
+nums := []float64{1, 2.2, 3.3}
+result := sum(nums)
+fmt.Printf("sum(%v) = %v\n", nums, result) // sum([1 2.2 3.3]) = 6.5
 ```
 
+Note that you cannot mix the types of values you invoke the function with by attempting to use the interface type:
+
+```go
+nums := []numeric{1, 2.2, 3.3} // will not work
+result := sum(nums)
+fmt.Printf("sum(%v) = %v\n", nums, result)
+```
+
+```
+./prog.go:20:12: interface contains type constraints
+```
+
+Custom types with primitive underlying types can also be used in type constraints using the "type approximation" symbol `~` (tilde) like so:
+
+```go
+type mySpecialInt int
+
+type numeric interface {
+	~int | ~float32 | ~float64
+}
+```
+
+Here, we're specifying that any the `numeric` interface supports any type that is or that has `int`, `float32`, or `float64` as an underlyting type.
+
+```go
+nums := []mySpecialInt{1, 2, 3}
+result := sum(nums)
+fmt.Printf("sum(%v) = %v\n", nums, result) // sum([1 2 3]) = 6
+```
+
+## Interface alias
+
+Go 1.18 also introduces an alias for `interface{}` called `any` and just like `interface{}`, it carries no type information. In other words, we could refactor our original `sum` function that uses `interface{}` like so:
+
+```go
+func sum(numbers []any) any {
+	var s float32
+	for _, n := range numbers {
+		switch n.(type) {
+		case int:
+			s += float32(n.(int))
+		case float32:
+			s += n.(float32)
+		default:
+			fmt.Printf("unsupported type: %T\n", n)
+			continue
+		}
+	}
+	return s
+}
+```
+
+The `any` type is likely to be used beyond just writing polymorphic functions, obviously. It's arguably more readable than seeing `interface{}` as you go through code so it's a small but welcomed addition to the language.
+
+## Exercise 1
+
+Now that you understand the basics of writing generic functions with type parameters in Go, it's time to try it for yourself. 
+
+Your task is to refactor this program to use type parameters. Write a single function that can accept a value of any type to replace the 3 separate functions we currently have.
+
+```go
+package main
+
+import "fmt"
+
+func printString(s string) { fmt.Println(s) }
+
+func printInt(i int) { fmt.Println(i) }
+
+func printBool(b bool) { fmt.Println(b) }
+
+func main() {
+	printString("hello")
+	printInt(5)
+	printBool(false)
+}
+```
+
+> Solution: https://go.dev/play/p/aD-O8FtOIek
+
+## Using Predeclared Identifiers
+
+
+
+Go 1.18 adds an additional predeclared identifier known as `comparable` which when used as the type for a parameter means that values of that type can be compared with one another using the `==` and `!=` operators.
+
+> See language spec for more: https://go.dev/ref/spec on predeclared identifiers.
+
+Let's say we needed a way to get all the keys from a map. One implementation using `comparable` looks like this:
+
+```go
+func keys[K comparable, V any](m map[K]V) []K {
+	result := make([]K, 0, len(m))
+	for k := range m {
+		r = append(r, k)
+	}
+	return r
+}
+```
+
+As the use of generics starts to spread, best practices and patterns will also emerge. There are common sets of interfaces that the Go standard library makes available today for use as part of the `constraints` experimental package. 
 As more use cases come up, Go will standardize certain constraints like we see early signs of in the form of the `golang.org/x/exp/constraints` package.
 
 We can refactor our type constraint to use the `constraints` package. 
@@ -176,37 +278,6 @@ In the above program we modify our `numeric` type constraint to include approxim
 
 Our `customNumber` custom type, using `int` as its underlying type, is allowed to be used as a valid type for calling on `sum`.
 
-## Interface alias
-
-Go 1.18 also introduces an alias for `interface{}` called `any` and just like `interface{}`, it carries no type information.
-
-In other words, we could refactor our original `sum` function that uses `interface{}` like so:
-
-```go
-func sum(numbers []any) any {
-	var s float32
-	for _, n := range numbers {
-		switch n.(type) {
-		case int:
-			s += float32(n.(int))
-		case float32:
-			s += n.(float32)
-		default:
-			fmt.Printf("unsupported type: %T\n", n)
-			continue
-		}
-	}
-	return s
-}
-```
-
-The `any` type is likely to be used beyond just writing polymorphic functions, obviously. It's arguably more readable than seeing `interface{}` as you go through code so it's a small but welcomed addition to the language.
-
-## Exercise 1
-
-Now that you understand the basics of writing generic functions in Go, it's time to try it for yourself.
-
-Your task is to write a program that 
 
 ## Summary
 
