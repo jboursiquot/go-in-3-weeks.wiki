@@ -255,55 +255,125 @@ Write a generic `sumSlice` function that takes a slice which supports all unsign
 
 ## Type Inference
 
+Type inference is perhaps the feature that lets us write generics in as natural a way as we're used to in Go. There are two types of inference at play: function argument type inference and constraint type inference.
 
-### Interface alias
+### Function argument type inference
 
-Go 1.18 also introduces an alias for `interface{}` called `any` and just like `interface{}`, it carries no type information. In other words, we could refactor our original `sum` function that uses `interface{}` like so:
+Consider one of our previous examples:
 
 ```go
-func sum(numbers []any) any {
-	var s float32
+func sum[T constraints.Ordered](numbers []T) T {
+	var s T
 	for _, n := range numbers {
-		switch n.(type) {
-		case int:
-			s += float32(n.(int))
-		case float32:
-			s += n.(float32)
-		default:
-			fmt.Printf("unsupported type: %T\n", n)
-			continue
-		}
+		s += n
 	}
 	return s
 }
 ```
 
-The `any` type is likely to be used beyond just writing polymorphic functions, obviously. It's arguably more readable than seeing `interface{}` as you go through code so it's a small but welcomed addition to the language.
-
-## Emerging Patterns
-
-### Using Predeclared Identifiers: Comparables
-
-Go 1.18 adds an additional predeclared identifier known as `comparable` which when used as the type for a parameter means that values of that type can be compared with one another using the `==` and `!=` operators.
-
-> See language spec for more: https://go.dev/ref/spec on predeclared identifiers.
-
-Say we want to write a function that tells us whether two values are equal to eachother
-
-
-Let's say we needed a way to get all the keys from a map. One implementation using `comparable` looks like this:
+Given that the signature of the generic function includes type parameters, calling this function would also necessitate that we pass in type arguments:
 
 ```go
-func keys[K comparable, V any](m map[K]V) []K {
-	result := make([]K, 0, len(m))
-	for k := range m {
-		r = append(r, k)
-	}
-	return r
+func main(){
+	nums := []float64{1, 2.2, 3.3}
+	result := sum[float64](nums) // explicit type argument
+	fmt.Printf("sum(%v) = %v\n", nums, result)
 }
 ```
 
-As the use of generics starts to spread, best practices and patterns will also emerge. There are common sets of interfaces that the Go standard library makes available today for use as part of the `constraints` experimental package. 
+The good news is that the compiler can infer the type argument for `T` in such cases.
+
+```go
+func main(){
+	nums := []float64{1, 2.2, 3.3}
+	result := sum(nums) // inferred type argument
+	fmt.Printf("sum(%v) = %v\n", nums, result)
+}
+```
+
+The inferrence works because the compiler can match the type of the argument `nums` with the type of the parameter `numbers` in the function signature.
+
+### Constraint type inference
+
+Consider the following `grow` function which takes a slice of elements of type `E` constrained to integer values and grows each element by the given factor, also of type `E`:
+
+```go
+func grow[E constraints.Integer](slice []E, factor E) []E {
+	res := make([]E, len(slice))
+	for i, n := range slice {
+		res[i] = n * factor
+	}
+	return res
+}
+```
+
+Also consider the following `data` type:
+
+```go
+type data []int
+
+func (c data) String() string { return "" }
+```
+
+Let's assume we want a function to "grow" and "show" a value of type `data` like so:
+
+```go
+func growAndShow(d data) {
+	res := grow(d, 5)
+	fmt.Println(res.String()) // oops!
+}
+```
+
+At the point where we call `res.String()` we'll encounter a `undefined (type []int has no field or method String)` error. This is because the type of the value returned from `grow` is not `data` but the underlying type of `data` itself, `[]int`. In other words, as written, the `grow` function returns `[]E` where `E` is the element type of the argument slice.
+
+To resolve this, we'll modify our `grow` function to use a type parameter for the slice type:
+
+```go
+func grow[D ~[]E, E constraints.Integer](slice D, factor E) D {
+	res := make(D, len(slice))
+	for i, n := range slice {
+		res[i] = n * factor
+	}
+	return res
+}
+```
+
+Here's what we've done:
+
+1. We add a new type parameter `D` for the type of the slice argument
+2. We constrain it such that its underlying type is `D` rather than `[]E`
+3. We change the return type to `D`
+4. `E` is still constrained to integers
+5. We update the function body to now use `D` instead of `[]E`
+
+Now calling the `growAndShow` function once more should yeild no errors because the return type of `grow` is now `D` and not `[]int` as before.
+
+Looking at our `growAndShow` function again, we see that we still didn't need to be explicit with our call to `grow`:
+
+```go
+func growAndShow(d data) {
+	res := grow[data, int](d, 5) // type arguments not necessary here
+	fmt.Println(res.String())
+}
+```
+
+Type arguments can be omitted because the revised `grow` function has `D` and `E` parameters, whereas if type arguments aren't passed in when it is called, function type argument inference kicks in, letting the compiler infer that the type argument for `D` is `data`. Determining the type for the second argument `E` uses a process called "constraint type inference." 
+
+> Constraint type inference deduces type arguments from type parameter constraints. It is used when one type parameter has a constraint defined in terms of another type parameter. When the type argument of one of those type parameters is known, the constraint is used to infer the type argument of the other. (Source https://go.dev/blog/intro-generics)
+
+A deeper dive into constraint type inference can be had in the [proposal](https://go.googlesource.com/proposal/+/HEAD/design/43651-type-parameters.md) and spec(https://go.dev/ref/spec).
+
+In practice...
+> type inference either succeeds or fails. If it succeeds, type arguments can be omitted, and calling generic functions looks no different than calling ordinary functions. If type inference fails, the compiler will give an error message, and in those cases we can just provide the necessary type arguments. (Source https://go.dev/blog/intro-generics)
+
+## Emerging Patterns
+
+As the use of generics starts to spread, best practices and patterns will also emerge. The following are just a handful of observations of the types of approaches the community is starting to explore.
+
+### Standard Library Constraints
+
+There are common sets of interfaces that the Go standard library makes available today for use as part of the `constraints` experimental package. 
+
 As more use cases come up, Go will standardize certain constraints like we see early signs of in the form of the `golang.org/x/exp/constraints` package.
 
 We can refactor our type constraint to use the `constraints` package. 
@@ -361,9 +431,59 @@ In the above program we modify our `numeric` type constraint to include approxim
 
 Our `customNumber` custom type, using `int` as its underlying type, is allowed to be used as a valid type for calling on `sum`.
 
+### Generic Data Structures
+
+```go
+type node[T any] struct {
+   val  T
+   next *Node[T]
+}
+
+func (n *node[T]) add(next *node[T]) {
+   n.next = next
+}
+```
+
+### Using Predeclared Identifiers: Comparables
+
+Go 1.18 adds an additional predeclared identifier known as `comparable` which when used as the type for a parameter means that values of that type can be compared with one another using the `==` and `!=` operators.
+
+> See language spec for more: https://go.dev/ref/spec on predeclared identifiers.
+
+Let's say we needed a way to get all the keys from a map. One implementation using `comparable` looks like this:
+
+```go
+// https://go.dev/play/p/2FycmAnxj-b
+
+func keys[K comparable, V any](m map[K]V) []K {
+	r := make([]K, 0, len(m))
+	for k := range m {
+		r = append(r, k)
+	}
+	return r
+}
+
+func main() {
+	m := map[string]int{"a": 1, "b": 2, "c": 3}
+	fmt.Println(keys(m)) // [a b c]
+}
+```
+
+### Other notables
+
+- [Generic facilitators in Go](https://rakyll.org/generics-facilititators/) by JBD
+- [Generics: cannot use common struct fields of a type set. #48522](https://github.com/golang/go/issues/48522)
+
 ## When to use Generics
 
 ## When to avoid Generics
+
+## Resources
+
+- [An Introduction To Generics](https://go.dev/blog/intro-generics)
+- [Tutorial: Getting started with generics](https://go.dev/doc/tutorial/generics)
+- [Type Parameters Proposal](https://go.googlesource.com/proposal/+/HEAD/design/43651-type-parameters.md)
+- [Language Spec](https://go.dev/ref/spec)
 
 ## Summary
 
