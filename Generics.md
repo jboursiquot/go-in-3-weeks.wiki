@@ -476,7 +476,41 @@ func main() {
 
 ## When to use Generics
 
+While best practices are still emerging, there are a common set of use cases that the community seems to be agreeing on:
+
+- General purpose data structures such as binary trees, heaps, linked lists, etc. Element types can be factored out of those using parameter lists.
+- When the same method shows up over and over for multiple types.
+- Working with slices, maps, and channels of any type. 
+
+For example, merging of channels:
+
+```go
+func merge[T any](chan1, chan2 <-chan T) <-chan T {
+	// not implemented
+}
+```
+
 ## When to avoid Generics
+
+When you just need to call a method of the type argument you don't need generics.
+
+```go
+// Don't do this. Generics does nothing for you here.
+func writeSomeBits[T io.Writer](w T) {
+   b := ...
+   _, _ = w.Write(b)
+}
+```
+
+```go
+func readSomeBits(w io.Writer) {...}// Just do this
+```
+
+When the implementation of a common method is different for each type.
+
+When the operation is different for each type, even without a method.
+
+**Key Takeaway**: Write code, don't design types. Don't use type parameters prematurely but rather wait until you are about to write boilerplate.
 
 ## Resources
 
@@ -484,6 +518,7 @@ func main() {
 - [Tutorial: Getting started with generics](https://go.dev/doc/tutorial/generics)
 - [Type Parameters Proposal](https://go.googlesource.com/proposal/+/HEAD/design/43651-type-parameters.md)
 - [Language Spec](https://go.dev/ref/spec)
+- [Refactor Cloud applications in Go 1.18 with generics](https://www.youtube.com/watch?v=-F2t3oInqKE&ab_channel=GoogleCloudTech)
 
 ## Summary
 
