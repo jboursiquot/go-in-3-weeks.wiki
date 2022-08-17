@@ -52,7 +52,7 @@ By the time you’re through, you’ll know what production-grade Go code should
 
 ## Prerequisites
 
-- A computer with Go 1.13+ installed and configured
+- A computer with Go 1.19+ installed and configured
 - An introductory-level knowledge of Go
 - Programming experience in another language 
 - Familiarity working in a terminal
