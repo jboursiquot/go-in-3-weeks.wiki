@@ -19,6 +19,7 @@ By the time you’re through, you’ll know what production-grade Go code should
 - How to write more testable code with interfaces and advanced testing techniques
 - How to use the Go toolchain to build and test your programs
 - Use pointers, structs, and methods
+- Understand parametric polymorphism (Generics)
 - Build a simple command-line tool that performs I/O and pulls in its configuration from the environment
 - Test your code by mocking remote services
 
