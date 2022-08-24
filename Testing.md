@@ -77,6 +77,78 @@ func Lower(s string) string {
 
 When you have multiple scenarios you'd like to verify within the same test ideally, you can use a technique called "table-driven tests."
 
+Consider the following:
+
+```go
+package main
+
+import (
+	"fmt"
+	"reflect"
+	"testing"
+)
+
+func greeting(name string) string {
+	return fmt.Sprintf("Hello, %s!", name)
+}
+
+func TestGreeting(t *testing.T) {
+	tests := []struct {
+		input string
+		want  string
+	}{
+		{input: "Johnny", want: "Hello, Johnny!"},
+		{input: "世界", want: "Hello, 世界!"},
+	}
+
+	for _, tc := range tests {
+		got := greeting(tc.input)
+		if !reflect.DeepEqual(tc.want, got) {
+			t.Fatalf("expected: %v, got: %v", tc.want, got)
+		}
+	}
+}
+```
+
+We've set up multiple scenarios to evaluate and subsequently iterate over them to validate the results of calling our `greet` function.
+
+A useful and common variation on the above is the use of "sub tests" to capture individual test failures in the own functions which prevents the whole test suite from stopping when we reach a `t.Fatalf(...)` statement.
+
+```go
+package main
+
+import (
+	"fmt"
+	"reflect"
+	"testing"
+)
+
+func greeting(name string) string {
+	return fmt.Sprintf("Hello, %s!", name)
+}
+
+func TestGreeting(t *testing.T) {
+	tests := map[string]struct {
+		input string
+		want  string
+	}{
+		"one": {input: "Johnny", want: "Hello, Johnny!"},
+		"two": {input: "世界", want: "Hello, 世界!"},
+	}
+
+	for name, tc := range tests {
+		t.Run(name, func(t *testing.T) {
+			got := greeting(tc.input)
+			if !reflect.DeepEqual(tc.want, got) {
+				t.Fatalf("expected: %v, got: %v", tc.want, got)
+			}
+		})
+	}
+}
+```
+
+Note the use of the `map[string]struct` instead of the `[]struct` we had before. The nice side effect here is that this type allows us to use the keys of the map as scenario names for our output.
+
 ## Exercise 2: Using table-driven testing
 
 Modify your solution to Exercise 1 to test at least a couple of different scenarios in each of your tests.
