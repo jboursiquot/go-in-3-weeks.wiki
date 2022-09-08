@@ -4,11 +4,11 @@ Starting with version 1.18, Go supports the concept of generic programming throu
 * Type sets defined by interfaces
 * Type inference
 
-Let's see how these feature enable us to write less code while still retaining the simplicity we've come to expect of Go.
+Let's see how these features enable us to write less code while still retaining the simplicity we've come to expect from Go.
 
 ## Before Generics
 
-We have need of a function that can accept a list of numbers and return their sum. Our requirements include the need to support both integer and floating point numbers. Prior to Go 1.18, our choices were as follows:
+Let's take a scenario where we have need of a function that can accept a list of numbers and return their sum. Our requirements include the need to support both integer and floating point numbers. Prior to Go 1.18, our choices were as follows:
 
 1. Write multiple functions consisting of the same body but with different signatures to account for the types we want to support.
 2. Use `interface{}` for our function arguments and type switch inside the function to determine which type we're working with and bahave accordingly.
@@ -35,6 +35,8 @@ func sumFloats(numbers []float32) float32 {
 	return s
 }
 ```
+
+> Generating code could help make this approach less toilsome. Check out [Generating code](https://go.dev/blog/generate) on the Go Blog for an introduction.
 
 While these functions solve our problem for the most part, we can observe a great deal of duplication between them. We can try to refactor these functions into a single one by using the `interface{}`.
 
@@ -492,7 +494,7 @@ func merge[T any](chan1, chan2 <-chan T) <-chan T {
 
 ## When to avoid Generics
 
-When you just need to call a method of the type argument you don't need generics.
+**When you just need to call a method of the type argument you don't need generics.**
 
 ```go
 // Don't do this. Generics does nothing for you here.
@@ -503,14 +505,14 @@ func writeSomeBits[T io.Writer](w T) {
 ```
 
 ```go
-func readSomeBits(w io.Writer) {...}// Just do this
+func writeSomeBits(w io.Writer) {...}// Just do this
 ```
 
-When the implementation of a common method is different for each type.
+**When the implementation of a common method is different for each type (meaning type parameters aren't suitable).**
 
-When the operation is different for each type, even without a method.
+**When the operation is different for each type, even without a method (meaning interfaces don't help).**
 
-**Key Takeaway**: Write code, don't design types. Don't use type parameters prematurely but rather wait until you are about to write boilerplate.
+_Key Takeaway_: Write code, don't design types. Don't use type parameters prematurely but rather wait until you are about to write boilerplate.
 
 ## Resources
 
