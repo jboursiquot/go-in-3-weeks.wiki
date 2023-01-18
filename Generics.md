@@ -1,10 +1,10 @@
 Starting with version 1.18, Go supports the concept of generic programming through the introduction of three major concepts to the language:
 
-* Type parameterization of functions and types
-* Type sets defined by interfaces
-* Type inference
+* **Type parameterization** of functions and types
+* **Type sets** defined by interfaces
+* **Type inference**
 
-Let's see how these feature enable us to write less code while still retaining the simplicity we've come to expect of Go.
+Let's see how these feature enable us to write less code while still retaining the simplicity we've come to expect from Go.
 
 ## Before Generics
 
@@ -14,7 +14,7 @@ We have need of a function that can accept a list of numbers and return their su
 2. Use `interface{}` for our function arguments and type switch inside the function to determine which type we're working with and bahave accordingly.
 3. Use reflection to determine type information at runtime.
 
-While these options are workable and even acceptable in certain situations, they're not ideal. Let's see some examples of the first two implementations.
+While these options are workable and even acceptable in certain situations, they're not ideal. Let's see some examples of the first two approaches.
 
 To take advantage of the compiler's type checks, we implement two functions, one for each kind of number.
 
@@ -36,7 +36,7 @@ func sumFloats(numbers []float32) float32 {
 }
 ```
 
-While these functions solve our problem for the most part, we can observe a great deal of duplication between them. We can try to refactor these functions into a single one by using the `interface{}`.
+While these functions solve our problem for the most part, we can observe a great deal of _duplication_ between them. Using the aforementioned second approach, we can refactor these functions into a single one by using the `interface{}`.
 
 ```go
 func sum(numbers []interface{}) interface{} {
@@ -56,19 +56,21 @@ func sum(numbers []interface{}) interface{} {
 }
 ```
 
-The version with the `interface{}` suffers from a couple of problems. The first is the lack of type safety that `interface{}` brings with it since the compiler can no longer check the types of values with which we're invoking the function. The second problem is that supporting additional types (e.g. float64) now means adding another case to our type switch. We must also take care of ignoring the types we don't support. Overall, we spend a lot of time doing type-handling within the body of the function ourselves. Type parameterization can help here.
+The version with the `interface{}` suffers from a couple of problems, however. The first is the lack of type safety that `interface{}` brings with it since the compiler can no longer check the types of values with which we're invoking the function. The second problem is that supporting additional types (e.g. float64) now means adding another case to our type switch. We must also take care of ignoring the types we don't support. Overall, we spend a lot of time doing type-handling within the body of the function ourselves. Type parameterization can help here.
 
 ## Type Parameters
 
 ### Generic Functions
 
-Functions that are meant to be generic are written in such a way as to support multiple types. In Go, this is done with a `type parameter list`:
+Functions that are meant to be generic are written in such a way as to support multiple types. Think of it as decoupling the type of the parameter(s) from the logic of the functions. In Go, this is done with a `type parameter list`:
 
 ```
 [P, Q constraint1, R constraint2]
 ```
 
-These type parameters are just like ordinary parameter lists but use square brackets instead of parentheseses. Uppercase letters are typically used to represent the types but you can use whatever suits your needs best.
+> More on "constraints" soon.
+
+These type parameters are just like ordinary parameter lists but use square brackets instead of parentheses. Uppercase letters are typically used to represent the types but you can use whatever suits your needs.
 
 We can refactor our `sum` function to be generic using type parameters. With type parameters, you can omit explicit concrete types declarations and still have compile time checks, something you couldn't do with `inteface{}`. Let's see what the syntax looks like.
 
@@ -102,7 +104,7 @@ func sum[T int | float32](numbers []T) T {
 }
 ```
 
-The list of types specified in the square brakets following the function identifier are the type parameters that the function supports, mainly `int` and `float32`. `T` is a conventional name used to indicate the type that the compiler will ultimately be checking when you invoke the function. `T` is used as part of the function's signature, mainly to indicate that we'll pass in a list of numbers of type `T`.
+The list of types specified in the square brackets following the function identifier are the type parameters that the function supports, mainly `int` and `float32`. `T` is a conventional name used to indicate the type that the compiler will ultimately be checking when you invoke the function. `T` is used as part of the function's signature, mainly to indicate that we'll pass in a list of numbers of type `T`.
 
 ```go
 ints := []int{1, 2, 3}
@@ -132,7 +134,7 @@ type tree[T interface{}] struct {
 	val         T
 }
 
-func (t *tree[T]) find(v T) *tree[T] { return nil }
+func (t *tree[T]) find(v T) *tree[T] { ... }
 	
 intTree := tree[int]{}
 ```
@@ -181,7 +183,7 @@ We can think of the parameter list `[T int | float32]` as a set of constraints w
 
 ### Type Constraints are Interfaces
 
-Prior to Go 1.18, interface types were seen only as defining method sets. Any type that implemented all of the methods in the set defined by an interface was said to satisfy that interface. With Go 1.18, another way we look at interfaces is that they also define type sets, namely the types that implement the method methods of the interface. Meaning, any type that is an element of the interface’s type set implements the interface.
+Prior to Go 1.18, interface types were seen only as defining method sets. Any type that implemented all of the methods in the set defined by an interface was said to satisfy that interface. With Go 1.18, another way we look at interfaces is that they also define type sets, namely the types that implement the methods of the interface. Meaning, any type that is an element of the interface's type set implements the interface.
 
 > See illustrations at https://go.dev/blog/intro-generics
 
@@ -471,8 +473,8 @@ func main() {
 
 ### Other notables
 
-- [Generic facilitators in Go](https://rakyll.org/generics-facilititators/) by JBD
 - [Generics: cannot use common struct fields of a type set. #48522](https://github.com/golang/go/issues/48522)
+- [Generic facilitators in Go](https://rakyll.org/generics-facilititators/) by JBD
 
 ## When to use Generics
 
