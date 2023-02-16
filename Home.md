@@ -81,4 +81,4 @@ By the time you’re through, you’ll know what production-grade Go code should
 
 ## About the Instructor
 
-Guiding you through this journey will be [Johnny Boursiquot](https://jboursiquot.com), veteran Go trainer and active member of the Go community. He runs the Baltimore Metro Area Go User Group, leads the Baltimore Chapter of the GoBridge organization, speaks regularly at conferences and meetups, and chairs GopherCon. He loves to teach and welcome new members into the community. Reach him on Twitter [@jboursiquot](https://twitter.com/jboursiquot).
+Guiding you through this journey will be [Johnny Boursiquot](https://jboursiquot.com), veteran Go trainer and active member of the Go community. He is a [GopherCon](https://www.gophercon.com) Chair, runs the [Baltimore Metro Area Go](http://baltimoregolang.org) User Group, leads the Baltimore Chapter of the [GoBridge](https://github.com/gobridge/about-us/blob/master/README.md) organization, and speaks regularly at conferences and meetups. He loves to teach and welcome new members into the community. Reach him on Twitter [@jboursiquot](https://twitter.com/jboursiquot).
