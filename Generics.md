@@ -1,3 +1,5 @@
+> Not all of the topics below are covered in the "Go in 3 Weeks" training. Sign up for ["Go Generics in 2 Hours"](https://learning.oreilly.com/live-events/go-generics-in-2-hours/0636920072269/) for complete coverage.
+
 Starting with version 1.18, Go supports the concept of generic programming through the introduction of three major concepts to the language:
 
 * **Type parameterization** of functions and types
