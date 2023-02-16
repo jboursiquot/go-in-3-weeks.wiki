@@ -61,6 +61,7 @@ By the time you’re through, you’ll know what production-grade Go code should
 
 - [O'Reilly interactive sandbox](https://learning.oreilly.com/interactive/?classification=sandbox-scenario)
 - Install an editor with Go support (e.g. [VS Code](https://code.visualstudio.com/) + the [Go extension](https://code.visualstudio.com/docs/languages/go))
+- [GitHub Codespaces](https://github.com/codespaces)
 - [Goland](https://www.jetbrains.com/go/)
 - [Go Playground](https://play.golang.org/)
 
