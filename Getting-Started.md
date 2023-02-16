@@ -58,31 +58,36 @@ func main() {
 
 ## Development Environment Setup
 
-We'll use the same exercise above as a way to test that our local development environment is good to go.
+Remember, you have lots of options to choose from for a development environment for this training. Web-based, full-featured editor options include:
 
-Follow the instructor's recommended steps below to get your Go development environment setup in a way that makes it easy to manage your projects and libraries now and in the future.
+- [O'Reilly interactive sandbox](https://learning.oreilly.com/interactive/?classification=sandbox-scenario)
+- [GitHub Codespaces](https://github.com/codespaces)
 
-1️⃣ Open a terminal and navigate to your default Go workspace: `$HOME/<your-username>/go`.
+The instructor uses [GitHub Codespaces](https://github.com/codespaces) which you can use free for a set number of hours every month (plenty to get through this training).
 
-2️⃣ Create the following directory structure under `$HOME/<your-username/go`:
+> The Free and Pro plans for personal accounts include free use of GitHub Codespaces up to a fixed amount of usage every month. See [pricing](https://docs.github.com/en/billing/managing-billing-for-github-codespaces/about-billing-for-github-codespaces) details.
 
+Follow the instructor's steps (live) to get your Go development environment setup:
+
+1. Create a new repository (public or private) in you GitHub account (select the option to add a README and a .gitignore for Go)
+2. Install the Go extension
+3. Test your setup with the following program (a `main.go` at the root of your repo is fine) by opening up the built-in Terminal window and issuing a `go run main.go` command to see the output.
+
+```go
+package main
+
+func main(){
+  println("Hello Gophers!")
+}
 ```
-src
-└──github.com
-   └──<your-username>
-```
-
-> Note that a GitHub account is not required for this setup.
-
-Moving forward, all of our projects and libraries will have their own directories under `$HOME/go/src/github.com/<your-username>`.
 
 ### Exercise 1: Hello Gopher
 
 #### Action Steps
 
-:one: In your terminal, create a new project folder (in your workspace as set up above) where your Go code will live (e.g. `hellogopher`).
+:one: In your workspace (as set up above), create a `cmd/hellogopher` folder.
 
-:two: Add a `main.go` file to your project and type the following code listing into it.
+:two: Add a `main.go` file to your `cmd/hellogopher` folder and type the following code listing into it.
 
 > If you're still new to Go, resist the urge to copy-paste this code. It's best to type in the code to get used to writing Go code.
 
@@ -121,22 +126,17 @@ func main() {
 :three: Try to run the program.
 
 ```
-$ go run main.go
+$ go run cmd/hellogopher/main.go
 
 ```
 
 > `go build` produces an executable that you can run locally. Want to learn about cross-platform builds? Go [here](https://github.com/golang/go/wiki/WindowsCrossCompiling).
 
-Or
-
-```
-$ go run main.go
-```
-
 Observe the error returned:
 
 ```
-main.go:6:2: no required module provides package github.com/jboursiquot/go-proverbs: go.mod file not found in current directory or any parent directory; see 'go help modules'
+cmd/hellogopher/main.go:6:2: no required module provides package github.com/jboursiquot/go-proverbs; to add it:
+        go get github.com/jboursiquot/go-proverbs
 ```
 
 This tells us we do not have the imported `go-proverbs` project available locally. To retrieve it, we must first make our project module-aware. We'll have a whole section on Modules later on but for now, follow the following steps:
@@ -145,7 +145,7 @@ This tells us we do not have the imported `go-proverbs` project available locall
 
 4️⃣ Before we can run our project, we must retrieve its dependencies. Issue the following command: `go mod tidy`.
 
-5️⃣ You are now ready to run your project: `go run main.go`
+5️⃣ You are now ready to run your project: `go run cmd/hellogopher/main.go`
 
 > `go run` builds, executes, then discards of the build artifact after execution.
 
@@ -161,9 +161,9 @@ This tells us we do not have the imported `go-proverbs` project available locall
 ### Instructor-led discussions:
 
 - Packages (library vs executable)
-- Imports (dependencies and your local dev environment)
-- Using imports (e.g. fmt)
-- Standard library vs external dependencies in your local dev environment
+- Imports (dependencies and your dev environment)
+- Using imports (e.g. `fmt`)
+- Standard library vs external dependencies in your dev environment
 
 ## Looking up documentation
 
@@ -213,6 +213,7 @@ Feel free to use your own name and location here :wink:.
 
 In this section, we covered the following:
 
+- Setting up our development environment of choice
 - The Go toolchain's run and build commands
 - How to look up Go package documentation
 - The difference between library code and executable code
