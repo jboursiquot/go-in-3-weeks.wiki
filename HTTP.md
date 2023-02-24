@@ -210,9 +210,9 @@ Typical REST APIs, for example, may include a variety of details in the request 
 
 You'll come across several community-based multiplexers that offer a more feature-rich experience for routing and more. Check out the following once you get comfortable with the limitations of the standard library ServeMux:
 
-1. [gorilla/mux](https://github.com/gorilla/mux)
-2. [labstack/echo](https://github.com/labstack/echo)
-3. [julienschmidt/httprouter](https://github.com/julienschmidt/httprouter)
+1. [gin](https://github.com/gin-gonic/gin) (lightweight)
+2. [labstack/echo](https://github.com/labstack/echo) (lightweight)
+3. [buffalo](https://github.com/gobuffalo/buffalo) (full-featured framework)
 
 ## Testing HTTP servers
 
