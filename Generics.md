@@ -74,7 +74,23 @@ Functions that are meant to be generic are written in such a way as to support m
 
 These type parameters are just like ordinary parameter lists but use square brackets instead of parentheses. Uppercase letters are typically used to represent the types but you can use whatever suits your needs.
 
-We can refactor our `sum` function to be generic using type parameters. With type parameters, you can omit explicit concrete types declarations and still have compile time checks, something you couldn't do with `inteface{}`. Let's see what the syntax looks like.
+We can refactor our `sum` function to be generic using type parameters. With type parameters, you can omit explicit concrete types declarations and still have compile time checks, something you couldn't do with `inteface{}`. There are two approaches for specifying type parameters. Let's see them now.
+
+The first method is by specifying a union of types (using a pipe delimiter `|`) to define the list of types the function supports:
+
+```go
+func sum[T int | float32](numbers []T) T {
+	var s T
+	for _, n := range numbers {
+		s += n
+	}
+	return s
+}
+```
+
+The list of types specified in the square brackets following the function identifier are the type parameters that the function supports, mainly `int` and `float32`. `T` is a conventional name used to indicate the type that the compiler will ultimately be checking when you invoke the function. `T` is used as part of the function's signature, mainly to indicate that we'll pass in a list of numbers of type `T`.
+
+The second method is by using a interface:
 
 ```go
 func sum[T constraints.Ordered](numbers []T) T {
@@ -94,19 +110,7 @@ type Ordered interface {
 }
 ```
 
-We could have also specified a union of types (using a pipe delimiter `|`) to specify the list of types as shown below:
-
-```go
-func sum[T int | float32](numbers []T) T {
-	var s T
-	for _, n := range numbers {
-		s += n
-	}
-	return s
-}
-```
-
-The list of types specified in the square brackets following the function identifier are the type parameters that the function supports, mainly `int` and `float32`. `T` is a conventional name used to indicate the type that the compiler will ultimately be checking when you invoke the function. `T` is used as part of the function's signature, mainly to indicate that we'll pass in a list of numbers of type `T`.
+Let's see what the syntax looks like when invoking our generic function:
 
 ```go
 ints := []int{1, 2, 3}
@@ -295,7 +299,7 @@ func main(){
 }
 ```
 
-The inferrence works because the compiler can match the type of the argument `nums` with the type of the parameter `numbers` in the function signature.
+The inference works because the compiler can match the type of the argument `nums` with the type of the parameter `numbers` in the function signature.
 
 ### Constraint type inference
 
@@ -350,7 +354,7 @@ Here's what we've done:
 4. `E` is still constrained to integers
 5. We update the function body to now use `D` instead of `[]E`
 
-Now calling the `growAndShow` function once more should yeild no errors because the return type of `grow` is now `D` and not `[]int` as before.
+Now calling the `growAndShow` function once more should yield no errors because the return type of `grow` is now `D` and not `[]int` as before.
 
 Looking at our `growAndShow` function again, we see that we still didn't need to be explicit with our call to `grow`:
 
@@ -386,7 +390,7 @@ We can refactor our type constraint to use the `constraints` package.
 import "golang.org/x/exp/constraints"
 
 type numeric interface{
-	constraints.Integer | constrainst.Float
+	constraints.Integer | constraints.Float
 }
 ```
 
@@ -477,6 +481,7 @@ func main() {
 
 - [Generics: cannot use common struct fields of a type set. #48522](https://github.com/golang/go/issues/48522)
 - [Generic facilitators in Go](https://rakyll.org/generics-facilititators/) by JBD
+- [Service Weaver by Google](https://opensource.googleblog.com/2023/03/introducing-service-weaver-framework-for-writing-distributed-applications.html)
 
 ## When to use Generics
 
