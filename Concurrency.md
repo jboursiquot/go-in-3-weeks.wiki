@@ -2,7 +2,7 @@ In this section, you'll learn how the concurrency primitives work in go. You'll 
 
 ## Let's build a Port Scanner!
 
-During the following set of exercices we'll build an incrementally sophisticated program to scan for open ports on our local computer. Our port scanner will leverage the standard library's `net` package's `Dial` function to attempt a connection over a given port number.
+During the following set of exercises we'll build an incrementally sophisticated program to scan for open ports on our local computer. Our port scanner will leverage the standard library's `net` package's `Dial` function to attempt a connection over a given port number.
 
 We'll use the following program as a starting point for our scanner:
 
@@ -46,9 +46,9 @@ When we run this program, our output will look similar to the following:
 ...
 ```
 
-What we're seeing above is an excerpt of the 300 ports that we're connecting to and treating `connection refused` errors from `net.Dial` for those ports as an indication that they're closed. We do have one open port here and that's `5432` which incidentally happens to be the PostgreSQL server the instrutor has running locally.
+What we're seeing above is an excerpt of the 300 ports that we're connecting to and treating `connection refused` errors from `net.Dial` for those ports as an indication that they're closed. We do have one open port here and that's `5432` which incidentally happens to be the PostgreSQL server the instructor has running locally.
 
-So what makes this port scanner a good candidate for concurrency? There is no dependency between the checks we're performing. We do not need to wait on the response from one `net.Dial` call to the next. This classifies our problem as an "embarrasingly parallel" one, meaning we have the opportunity to spin up a goroutine for each one of the calls we're currently making sequentially.
+So what makes this port scanner a good candidate for concurrency? There is no dependency between the checks we're performing. We do not need to wait on the response from one `net.Dial` call to the next. This classifies our problem as an "embarrassingly parallel" one, meaning we have the opportunity to spin up a goroutine for each one of the calls we're currently making sequentially.
 
 ## Exercise 1: Using and synchronizing goroutines
 
@@ -70,7 +70,7 @@ Your first improvement to the starter program above is to launch each "scan" of 
 
 Go's concurrency capabilities are great but with great power comes great responsibility (you probably saw that one coming :smile:). In certain cases, unmanaged concurrency can create some unexpected results in your programs, especially when the things your programs interact with have constraints of their own which in turn impact your implementation.
 
-Consider the following sample solution for the previous excercise:
+Consider the following sample solution for the previous exercise:
 
 ```go
 // Abbreviated program. See ... for complete source.
@@ -126,7 +126,7 @@ $ go run main.go -from 5000 -to 65535
 
 As we iterated over the wide range of ports fed in by the end-user, we eventually ran into a system limit on the number of file handles our program was allowed to have. To control the number of goroutines we're spinning up, we can use the "worker pool" pattern.
 
-## Exercice 2: Managing Unbounded Concurreny
+## Exercice 2: Managing Unbounded Concurrecy
 
 The [worker pool](https://gobyexample.com/worker-pools) pattern is a common one used to control the number of goroutines that are running concurrently at any given time.  Before diving in, you'll need to be familiar with [Channels](https://gobyexample.com/channels), [Buffered Channels](https://gobyexample.com/channel-buffering), and [Channel Synchronization](https://gobyexample.com/channel-synchronization).
 
@@ -206,13 +206,13 @@ When using semaphores, we can take advantage of the `content.Context` that their
 func (s *Weighted) Acquire(ctx context.Context, n int64) error
 ```
 
-By coming up with a `context.Context` with a deadline attached to it, it becomes relatively simple to support semaphores with a timeout. Once the timeout elapses, the context cancellation will propagate through the semaphone and cause our program to stop.
+By coming up with a `context.Context` with a deadline attached to it, it becomes relatively simple to support semaphores with a timeout. Once the timeout elapses, the context cancellation will propagate through the semaphore and cause our program to stop.
 
-## Exervice 4: Use a context.Context to constrain semaphore acquisition
+## Exercise 4: Use a context.Context to constrain semaphore acquisition
 
 ### Objectives
 
-Using your solution to the previous exercise, modify the proram so that new semaphore acquisitions are done with a `context.Context` that's been initialized with a timeout.
+Using your solution to the previous exercise, modify the program so that new semaphore acquisitions are done with a `context.Context` that's been initialized with a timeout.
 
 ### What you need to know
 
