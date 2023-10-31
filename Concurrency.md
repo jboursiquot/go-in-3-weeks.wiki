@@ -53,7 +53,8 @@ func charCount(line string) map[string]int {
 
 ```
 
-> Let's use the Go playground for this code for our exploration: https://go.dev/play/p/lotxOD8Ix7c
+> Let's use the Go playground for this code for our exploration: https://go.dev/play/p/lotxOD8Ix7c (start) |
+> https://go.dev/play/p/A9i_8_Q3idO (finished)
 
 ## Let's build a Port Scanner!
 
