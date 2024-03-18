@@ -1,4 +1,4 @@
-:information_source: **Go in 3 Weeks: Writing idiomatic and production-grade Go.** is a [live online training](https://www.oreilly.com/live-events/go-in-3-weeks/0636920060986/0636920062624/) offered through O'Reilly Learning.
+:information_source: **Go in 3 Weeks: Writing idiomatic and production-grade Go.** is a [live online training](https://www.oreilly.com/live-events/go-in-3-weeks/0636920060986/0636920060985/) offered through O'Reilly Learning.
 
 :exclamation: This training material was designed for a guided walkthrough by the instructor and is best consumed along with the video recording of the training.
 
@@ -6,7 +6,7 @@
 
 You’ve done some tutorials, read a few blog posts, watched a few videos, and even did some small projects. Now it’s time to level up your Go. 
 
-In this training, you’ll reinforce the basics before honing advanced techniques with an idiomatic approach to the language. Along the way, you’ll learn best practices for project layout, testing, reusability, and dependency management. You'll learn how to use the Go toolchain, build CLI tools, and write robust HTTP servers and clients. You'll understand good package design and error handling strategies. You'll see how to leverage the powerful Go standard library for common needs and manage external dependencies effectively when you need them. Lastly, we'll dive into Go’s concurrency primitives, techniques, and patterns.
+In this training, you’ll reinforce the basics before honing advanced techniques with an idiomatic approach to the language. Along the way, you’ll learn best practices for project layout, testing, reusability, and dependency management. You'll learn how to use the Go toolchain, build CLI tools, and write robust HTTP servers and clients. You'll understand good package design and error handling strategies. You'll see how to leverage the powerful Go standard library for common needs and manage external dependencies effectively when you need them. Lastly, you'll dive into Go’s concurrency primitives, techniques, and patterns.
 
 By the time you’re through, you’ll know what production-grade Go code should look like and be able to apply those techniques to your own projects with confidence.
 
@@ -52,7 +52,7 @@ By the time you’re through, you’ll know what production-grade Go code should
 
 ## Prerequisites
 
-- A computer with Go 1.19+ installed and configured
+- A computer with Go 1.22+ installed and configured
 - An introductory-level knowledge of Go
 - Programming experience in another language 
 - Familiarity working in a terminal
