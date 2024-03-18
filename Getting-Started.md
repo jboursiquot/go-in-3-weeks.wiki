@@ -167,12 +167,7 @@ This tells us we do not have the imported `go-proverbs` project available locall
 
 ## Looking up documentation
 
-Looking up package documentation is something you'll be doing often. [pkg.go.dev](https://pkg.go.dev/) has become the official place to discover packages and their documentation. You'll find both standard library and community packages indexed.
-
-Other documentation sites you may come across:
-
-- [golang.org/doc](https://golang.org/doc/) (Good general starting point)
-- [golang.org/pkg](https://golang.org/pkg/) (Standard Library)
+Looking up package documentation is something you'll be doing often. [pkg.go.dev](https://pkg.go.dev/) is the official site to discover packages and their documentation. You'll find both standard library and community packages indexed.
 
 ## Libraries vs Executables
 
@@ -181,7 +176,7 @@ There are two kinds of Go projects you create:
 1. those meant to be built and executed as we saw in the exercise above
 2. those meant to be imported and used within your executables as we saw with the `fmt` package being imported into our program
 
-You will undoubtedly find yourself creating a lot of packages for use across projects. Let's get some practice creating them.
+You will undoubtedly find yourself creating packages for use across projects. Let's get some practice creating them.
 
 ### Exercise 2: Create a Library
 
@@ -189,7 +184,9 @@ In this exercise, we'll create a package that is meant to be used as a library r
 
 #### Action Steps
 
-:one: Create a Go package named `stringutils` that exposes two behaviors: `Upper` and `Lower`. You may keep the package simple by leveraging an existing standard library package to do the heavy lifting.
+:one: Create a Go package named `stringutils` that exposes two behaviors: `Upper` and `Lower`. You may keep the package simple by leveraging an existing standard library package internally to do the heavy lifting.
+
+> Hint: Create a new project next to your `hellogopher` project (not inside of the same folder). You'll need to initialize your new project with `go mod init` as well.
 
 :two: Make use of your new package `stringutils` in the `hellogopher` program from Exercise 1.
 
@@ -213,10 +210,10 @@ Feel free to use your own name and location here :wink:.
 
 In this section, we covered the following:
 
+- Foundational language concepts like constants, variables, and more
 - Setting up our development environment of choice
 - The Go toolchain's run and build commands
 - How to look up Go package documentation
 - The difference between library code and executable code
-- Reviewed some of the building blocks of Go programming
 
 Let's now turn our attention to some language basics we'll need to build on.
