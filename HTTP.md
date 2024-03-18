@@ -250,15 +250,11 @@ The Go toolchain also provides a richer coverage report experience through a gen
 
 ![Test Coverage](images/http-e5.png)
 
-> Check out [The cover story](https://blog.golang.org/cover) for an interesting read of how the cover tool is used in Go.
-
 #### Objectives
 
 1. Use the go toolchain to generate an HTML coverage report you can consume in your browser.
 
 :bulb: Rather than running the multi-step process of generating the coverage report manually, you could use tools like Make to bundle all of the commands under one call.
-
-:bulb: You may also find [GoConvey](http://goconvey.co/) useful as it provides an intuitive and pleasant-looking browser GUI that refreshes while you change the code. It uses all the same standard Go tooling behind the scenes so you can use it on new or existing projects aline.
 
 ## Summary
 
