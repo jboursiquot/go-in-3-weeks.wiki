@@ -1,4 +1,4 @@
-Let's now familiarize ourselves with the basic types and constructs that Go offers.
+Let's now familiarize ourselves with the basic types and constructs that Go offers by diving into an exercise.
 
 ### Go Proverbs
 
@@ -44,7 +44,7 @@ Given the newline-delimited proverbs string, count the number of words that appe
 - [Slices](https://gobyexample.com/slices)
 - [Range](https://gobyexample.com/range)
 
-> :bookmark: You will also find [Strings, bytes, and runes](https://blog.golang.org/strings) blog useful for understanding how Go treats strings.
+> :bookmark: You will also find the [Strings, bytes, and runes](https://blog.golang.org/strings) blog post useful for understanding how Go treats strings.
 
 #### Success Criteria
 
