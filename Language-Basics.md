@@ -177,6 +177,18 @@ In this exercise, you will build on what you've done in the previous exercise bu
 
 > :bulb: Most of your program will not change. Use the standard library to find the means of reading a file (in whole, to keep things simple for now), and using that content to do what you were doing before.
 
+## Exercise 4
+
+In the previous example, we read the entire file into memory before working with its contents. In the cases where you know what to expect from the file you're reading this may be an acceptable approach but generally-speaking, it may be best to process your files in chunks or line by line.
+
+The `bufio` package is your friend when you need to work with chunks of a file  or one line at a time. In this exercise, you will modify your solution to the exercise above to make use of the `bufio` package to read and process the file one proverb (line) at a time.
+
+#### Success Criteria
+
+1. Your program makes use of the `bufio` package to scan one line at a time.
+2. Processing of each proverb happens as you read the corresponding line.
+3. Your program's output should be the exact same as the previous exercise.
+
 ## Summary
 
 Now that we are a little more comfortable with some of these fundamentals, let's make use of this knowledge while building some command line tools in the next section.
