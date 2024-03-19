@@ -179,7 +179,7 @@ In this exercise, you will build on what you've done in the previous exercise bu
 
 ## Exercise 4
 
-In the previous example, we read the entire file into memory before working with its contents. In the cases where you know what to expect from the file you're reading this may be an acceptable approach but generally-speaking, it may be best to process your files in chunks or line by line.
+In the previous example, we read the entire file into memory before working with its contents. This is risky, especially when you don't know how large the file is and thus how much memory you'll need in order to get everything read. In the cases where you know what to expect from the file you're reading this may be an acceptable approach but generally-speaking, it may be best to process your files in chunks or line by line.
 
 The `bufio` package is your friend when you need to work with chunks of a file  or one line at a time. In this exercise, you will modify your solution to the exercise above to make use of the `bufio` package to read and process the file one proverb (line) at a time.
 
