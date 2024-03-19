@@ -1,6 +1,6 @@
 Let's now familiarize ourselves with the basic types and constructs that Go offers by diving into an exercise.
 
-### Go Proverbs
+## Go Proverbs
 
 The set of exercises in this section of the course will make use of a set of sayings (proverbs) that we in the community take to heart when working with Go. These proverbs originate from a [conference talk](https://www.youtube.com/watch?v=PAAkCSZUG1c) given by one of the creators of the language, Rob Pike.
 
@@ -28,11 +28,11 @@ Don't panic.
 
 > :bulb: Treat the whole set of proverbs as a single newline-delimited raw string literal and store it in a constant before you start working with it. See [spec](https://golang.org/ref/spec#String_literals) for more on string literals in Go.
 
-### Exercise 1
+## Exercise 1
 
 Given the newline-delimited proverbs string, count the number of words that appear on each line.
 
-#### What you need to know
+### What you need to know
 
 - [Values](https://gobyexample.com/values)
 - [Variables](https://gobyexample.com/variables)
@@ -46,7 +46,7 @@ Given the newline-delimited proverbs string, count the number of words that appe
 
 > :bookmark: You will also find the [Strings, bytes, and runes](https://blog.golang.org/strings) blog post useful for understanding how Go treats strings.
 
-#### Success Criteria
+### Success Criteria
 
 Your program output should look like the following:
 
@@ -74,17 +74,17 @@ Your program output should look like the following:
 
 > :bulb: Use the `strings` package and find the appropriate function that helps you split your lines into words.
 
-### Exercise 2
+## Exercise 2
 
 In this exercise your task is to work with our original set of proverbs once more to count the occurrence of each character per line. You will need to make use of several of the concepts you've learned about so far, including variables, values, for and range, slices, and now maps and functions.
 
-#### What you need to know
+### What you need to know
 
 - [Maps](https://gobyexample.com/maps)
 - [Functions](https://gobyexample.com/functions)
 - [Multiple Return Values](https://gobyexample.com/multiple-return-values)
 
-#### Success Criteria
+### Success Criteria
 
 Your program's output should look _similar_ to the following:
 
@@ -151,11 +151,11 @@ Don't panic.
 
 > :bookmark: Check out [Go maps in action](https://blog.golang.org/maps).
 
-### Exercise 3
+## Exercise 3
 
 In this exercise, you will build on what you've done in the previous exercise but this time, you will read your initial set of data (the proverbs) from a file.
 
-#### What you need to know
+### What you need to know
 
 - [Errors](https://gobyexample.com/errors)
 - [Reading Files](https://gobyexample.com/reading-files)
@@ -168,7 +168,7 @@ In this exercise, you will build on what you've done in the previous exercise bu
 
 :two: Modify your program (or a copy of it) to read the initial string containing the proverbs from a file instead. 
 
-#### Success Criteria
+### Success Criteria
 
 1. Your program should make use of a standard library package to read the file.
 2. Always handle your errors. If reading the file fails, you should stop execution of the program with an error message.
@@ -183,7 +183,7 @@ In the previous example, we read the entire file into memory before working with
 
 The `bufio` package is your friend when you need to work with chunks of a file  or one line at a time. In this exercise, you will modify your solution to the exercise above to make use of the `bufio` package to read and process the file one proverb (line) at a time.
 
-#### Success Criteria
+### Success Criteria
 
 1. Your program makes use of the `bufio` package to scan one line at a time.
 2. Processing of each proverb happens as you read the corresponding line.

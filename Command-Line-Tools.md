@@ -2,7 +2,7 @@ In this section, we'll use what we've learned so far to build command line tools
 
 ## Exercise 1: Working with arguments
 
-Modify your program from Exercise 3 of the last section to take a file path as an argument. This should allow your program to read the contents of any text file and provide a summary of the characters found on each line.
+Modify your program from Exercise 4 of the last section to take a file path as an argument. This should allow your program to read the contents of any text file and provide a summary of the characters found on each line.
 
 ### Objectives
 
