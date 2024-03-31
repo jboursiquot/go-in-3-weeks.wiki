@@ -2,14 +2,14 @@ In this section, we'll use what we've learned so far to build command line tools
 
 ## Exercise 1: Working with arguments
 
-Modify your program from Exercise 4 of the last section to take a file path as an argument. This should allow your program to read the contents of any text file and provide a summary of the characters found on each line.
+Modify your program from Exercise 3 of the last section to take a file path as an argument. This should allow your program to read the contents of any text file and provide a summary of the characters found on each line.
 
-### Objectives
+### Success Criteria
 
 1. Use an argument for the file to read (e.g. `go run main.go some-file.txt`).
 2. Make use of the `os` package to work with arguments.
-3. Exit the program with an error message if the file path provided is incorrect. Do not panic.
-4. Exit the program if no file path is provided. Do not panic.
+3. Exit the program with an error message if the file path provided is incorrect. Do not `panic`.
+4. Exit the program if no file path is provided. Do not `panic`.
 5. User input can be unpredictable. How might you improve your program to ensure that the file you receive is indeed a text file? (Hint: Check the standard library for a package that might help with this.)
 
 ### What you need to know
