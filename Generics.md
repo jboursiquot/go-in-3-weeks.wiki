@@ -62,6 +62,8 @@ The version with the `interface{}` suffers from a couple of problems. The first 
 
 ## Type Parameters
 
+The explanations below go into some non-trivial details. To get a quick example generic functions and types, go [here](https://gobyexample.com/generics) and come back when you're ready to dig a little deeper.
+
 ### Generic Functions
 
 Functions that are meant to be generic are written in such a way as to support multiple types. In Go, this is done with a `type parameter list`:
@@ -84,7 +86,7 @@ func sum[T constraints.Ordered](numbers []T) T {
 }
 ```
 
-The above function uses the `Ordered` interface in the newly-introduced (as of 1.18) `constraints` package (`golang.org/x/exp/constraints`), defined as follows:
+The above function uses the `Ordered` interface in the `constraints` package (`golang.org/x/exp/constraints`), defined as follows:
 
 ```go
 type Ordered interface {
