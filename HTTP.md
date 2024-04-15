@@ -257,8 +257,6 @@ The Go toolchain also provides a richer coverage report experience through a gen
 
 :bulb: Rather than running the multi-step process of generating the coverage report manually, you could use tools like Make to bundle all of the commands under one call.
 
-:bulb: You may also find [GoConvey](http://goconvey.co/) useful as it provides an intuitive and pleasant-looking browser GUI that refreshes while you change the code. It uses all the same standard Go tooling behind the scenes so you can use it on new or existing projects aline.
-
 ## Summary
 
 This section packed a lot of information and we've only covered the minimum you need to understand in order to dive deeper. We saw how to use the `Handler` interface, how to use the `HandlerFunc` helper, what multiplexers are and how to make your own, how to test handlers, and how to get test coverage reports. In the next section, we'll cover more advanced HTTP topics like throttling and backoff strategies.
