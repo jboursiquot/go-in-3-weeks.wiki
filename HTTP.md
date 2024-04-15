@@ -198,21 +198,20 @@ Given our short list of proverbs above, write an HTTP server that responds to th
 
 ### Objectives
 
-1. Create a custom ServeMux
-2. Interrogate the incoming http.Request (its path and method) to decide how to handle the request.
-3. Learn to write HTTP headers and appropriate status codes
+1. Create a custom ServeMux and use the enhanced (as of [go1.22](https://go.dev/blog/routing-enhancements) routing patterns of `net/http`.
+2. Interrogate the incoming `http.Request` value to decide how to handle the request.
+3. Learn to write HTTP headers and appropriate status codes.
 
 ## Other Muxes
 
-Unless your application only needs simple routing logic, the `DefaultServeMux` will typically be lacking in functionality for production-grade code. 
+Unless your application only needs simple routing logic, the `DefaultServeMux` may not have some of the functionality you might need for production-grade code. 
 
-Typical REST APIs, for example, may include a variety of details in the request path (e.g. `/user/{user-id}/orders/{order-id}/status`) and HTTP methods (`GET`, `POST`, `PUT`), a combination which requires some non-trivial wrangling if you're using the standard `ServeMux`. 
+You'll come across several community-based multiplexers that go beyond URL pattern matching to offer a more feature-rich experience that include route grouping, session management, and more. Check out the following (in no particular order) once you get comfortable with the limitations of the standard library ServeMux:
 
-You'll come across several community-based multiplexers that offer a more feature-rich experience for routing and more. Check out the following once you get comfortable with the limitations of the standard library ServeMux:
-
-1. [gin](https://github.com/gin-gonic/gin) (lightweight)
-2. [labstack/echo](https://github.com/labstack/echo) (lightweight)
-3. [buffalo](https://github.com/gobuffalo/buffalo) (full-featured framework)
+- [chi](https://github.com/go-chi/chi)
+- [gorilla/mux](https://github.com/gorilla/mux)
+- [labstack/echo](https://github.com/labstack/echo)
+- [julienschmidt/httprouter](https://github.com/julienschmidt/httprouter)
 
 ## Testing HTTP servers
 
@@ -250,11 +249,15 @@ The Go toolchain also provides a richer coverage report experience through a gen
 
 ![Test Coverage](images/http-e5.png)
 
+> Check out [The cover story](https://blog.golang.org/cover) for an interesting read of how the cover tool is used in Go.
+
 #### Objectives
 
 1. Use the go toolchain to generate an HTML coverage report you can consume in your browser.
 
 :bulb: Rather than running the multi-step process of generating the coverage report manually, you could use tools like Make to bundle all of the commands under one call.
+
+:bulb: You may also find [GoConvey](http://goconvey.co/) useful as it provides an intuitive and pleasant-looking browser GUI that refreshes while you change the code. It uses all the same standard Go tooling behind the scenes so you can use it on new or existing projects aline.
 
 ## Summary
 
